@@ -34,19 +34,19 @@ const registerUser = asyncHandler( async (req, res) => {
         throw new ApiError(409, "User with username or email already exists!!")
     }
 
-    // console.log(req.files)
-    const avatarLocalPath = req.files?.avatar[0]?.path;
-    const coverImageLocalPath = req.files?.coverImage[0]?.path;
+    console.log(req.files)
+    const avatarLocalPath = req.files?.avatar?.[0]?.path;
+    const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
 
     if(!avatarLocalPath) {
-        throw new ApiError("Avatar file is required !!")
+        throw new ApiError("Avatar file is required !! multer")
     }
 
     const avatar = await uploadOnCloudinary(avatarLocalPath);
     const coverImage = await uploadOnCloudinary(coverImageLocalPath);
 
     if(!avatar) {
-        throw new ApiError("Avatar file is required !!")
+        throw new ApiError(400, "Avatar file is required !!")
     }
 
     const user = await User.create({
@@ -66,6 +66,7 @@ const registerUser = asyncHandler( async (req, res) => {
         throw new ApiError(500, "Something went wrong when creating the User!!")
     }
 
+    console.log("User registered successfully !!");
     return res.status(201).json(
         new ApiResponse(200, createdUser, "User registered Successfully !!")
     )

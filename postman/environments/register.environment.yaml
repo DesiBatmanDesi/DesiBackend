@@ -1,0 +1,4 @@
+name: register
+values:
+  - key: server
+    value: ''
