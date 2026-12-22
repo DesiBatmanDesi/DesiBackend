@@ -120,5 +120,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+.postman.zip
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Node
