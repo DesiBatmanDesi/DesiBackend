@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/change-cover-image"
+method: PATCH
+body:
+  type: formdata
+  content:
+    - type: file
+      key: coverImage
+      src:
+        - /D:/Realme C20 , 18 Oct 2026/Screenshots/Screenshot_2026-05-19-20-32-37-25.jpg
+      description: ""
+      disabled: false
+order: 9000

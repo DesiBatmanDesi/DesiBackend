@@ -123,3 +123,11 @@ dist
 .postman.zip
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Node
+
+node_modules/
+.env
+.postman.zip
+
+# Postman
+postman/collections/Performance Test Sample Collection/
+postman/environments/

@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/history"
+method: GET
+body:
+  type: formdata
+  content: []
+order: 11000

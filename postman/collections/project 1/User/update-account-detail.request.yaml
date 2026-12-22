@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/update-account"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"fullname\" : \"Sudhanshu\"\r
+
+    }"
+order: 7000
