@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{server}}/videos/6b2b9b576996d3c9b96b1c0f"
+method: DELETE
+order: 6000

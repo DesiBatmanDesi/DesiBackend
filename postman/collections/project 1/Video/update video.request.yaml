@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: "{{server}}/videos/6b2b939fd049b87f1fd15546"
+method: PATCH
+body:
+  type: formdata
+  content:
+    - type: file
+      key: thumbnail
+      src:
+        - /D:/Himanshu/13 mini October/IMG_0763.JPG
+      description: ""
+      disabled: false
+    - type: text
+      key: title
+      value: testVideo
+      description: ""
+      disabled: false
+    - type: text
+      key: description
+      value: a video of reaching 40000 on discover 100M test1
+      description: ""
+      disabled: false
+order: 5000

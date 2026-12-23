@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: "{{server}}/videos/toggle/publish/6b2b939fd049b87f1fd15546"
+method: PATCH
+order: 7000

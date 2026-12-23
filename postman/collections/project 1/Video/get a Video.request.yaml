@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: "{{server}}/videos/6b2b939fd049b87f1fd15546"
+method: GET
+order: 4000
