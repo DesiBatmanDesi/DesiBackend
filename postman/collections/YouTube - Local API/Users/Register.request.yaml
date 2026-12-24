@@ -1,0 +1,34 @@
+$kind: http-request
+description: Register • {{server}}/users/register
+url: "{{server}}/users/register"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: "{{username}}"
+    - type: text
+      key: fullName
+      value: "{{fullName}}"
+    - type: text
+      key: email
+      value: "{{email}}"
+    - type: text
+      key: password
+      value: "{{password}}"
+    - type: file
+      key: avatar
+      src: []
+    - type: file
+      key: coverImage
+      src: []
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("Successful API response",()=>{pm.expect(pm.response.code).to.be.within(200,299);const j=pm.response.json();pm.expect(j.success).to.eql(true);const d=j.data;});
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

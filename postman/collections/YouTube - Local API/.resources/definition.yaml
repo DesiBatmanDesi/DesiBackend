@@ -1,0 +1,9 @@
+$kind: collection
+name: YouTube | Local API
+description: Send individually with a test account. Do not run the whole collection.
+auth:
+  - id: 81638995-5824-4fef-9909-867bc392c2fc
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

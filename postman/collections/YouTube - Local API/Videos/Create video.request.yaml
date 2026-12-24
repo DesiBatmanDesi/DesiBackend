@@ -1,0 +1,26 @@
+$kind: http-request
+description: Create video • {{server}}/videos
+url: "{{server}}/videos"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: "{{title}}"
+    - type: text
+      key: description
+      value: "{{description}}"
+    - type: file
+      key: videoFile
+      src: []
+    - type: file
+      key: thumbnail
+      src: []
+scripts:
+  - type: afterResponse
+    code: pm.test("Successful API response",()=>{pm.expect(pm.response.code).to.be.within(200,299);const j=pm.response.json();pm.expect(j.success).to.eql(true);const d=j.data;pm.expect(d._id).to.match(/^[a-f0-9]{24}$/i);pm.environment.set("videoId",d._id);});
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

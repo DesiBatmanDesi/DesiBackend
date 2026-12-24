@@ -1,0 +1,11 @@
+$kind: http-request
+description: Logout • {{server}}/users/logout
+url: "{{server}}/users/logout"
+method: POST
+scripts:
+  - type: afterResponse
+    code: pm.test("Successful API response",()=>{pm.expect(pm.response.code).to.be.within(200,299);const j=pm.response.json();pm.expect(j.success).to.eql(true);const d=j.data;["accessToken","refreshToken"].forEach(k=>pm.environment.unset(k));});
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 2000

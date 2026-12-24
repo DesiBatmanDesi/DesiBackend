@@ -1,0 +1,21 @@
+$kind: http-request
+description: Refresh • {{server}}/users/refresh-token
+url: "{{server}}/users/refresh-token"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "{{refreshToken}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("Successful API response",()=>{pm.expect(pm.response.code).to.be.within(200,299);const j=pm.response.json();pm.expect(j.success).to.eql(true);const d=j.data;for(const k of ["accessToken","refreshToken"]){pm.expect(d[k]).to.be.a("string").and.not.empty;pm.environment.set(k,d[k]);}if(d.user){for(const k of ["userId","subscriberId"])pm.environment.set(k,d.user._id);pm.environment.set("username",d.user.username);}});
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 4000

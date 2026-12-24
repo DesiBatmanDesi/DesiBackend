@@ -1,0 +1,11 @@
+$kind: http-request
+description: Toggle video like • {{server}}/likes/toggle/v/{{videoId}}
+url: "{{server}}/likes/toggle/v/{{videoId}}"
+method: POST
+scripts:
+  - type: afterResponse
+    code: pm.test("Successful API response",()=>{pm.expect(pm.response.code).to.be.within(200,299);const j=pm.response.json();pm.expect(j.success).to.eql(true);const d=j.data;});
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

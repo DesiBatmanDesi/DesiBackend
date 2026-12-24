@@ -2,6 +2,10 @@
 workspace:
   id: 0d0ae90b-3219-46ab-8b50-0ec359b3d0b1
 
+cloudResources:
+  collections:
+    ../postman/collections/YouTube - Local API: f8cc0293-1a1c-4c78-aa71-9b49b85ded18
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:
